@@ -26,9 +26,9 @@ export const ROLE_LABELS: Record<Role, string> = {
 
 export const ROLE_DESCRIPTIONS: Record<Role, string> = {
   owner:
-    'This wallet is the contract owner. Owner actions (policy, allowlist, approvals, execution records) unlock in F4.',
+    'This wallet is the contract owner. Owner actions (policy, allowlist, approvals, cancellations, execution records) are available below — simulation only: every action is previewed against the contract and nothing is signed or submitted.',
   agent:
-    'This wallet is the registered agent. Request submission unlocks in F4; the contract enforces all limits on-chain.',
+    'This wallet is the registered agent. Request submission is available below — simulation only: the contract enforces all limits on-chain, and nothing is signed or submitted from this page.',
   observer:
-    'This wallet is neither the contract owner nor the registered agent. You have read-only access to the dashboard.',
+    'This wallet is neither the contract owner nor the registered agent. You have read-only access to the dashboard; all actions are disabled.',
 };

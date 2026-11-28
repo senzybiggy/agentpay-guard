@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AgentActions } from './components/AgentActions';
+import { OwnerActions } from './components/OwnerActions';
 import { WalletBar } from './components/WalletBar';
 import { useWallet } from './hooks/useWallet';
 import {
   config,
   detectRole,
   formatXlm,
+  getCallSimulator,
   getGuardService,
   isMockMode,
   REJECT_REASON_TEXT,
@@ -332,10 +335,41 @@ export default function App() {
             </p>
           </section>
 
+          {walletHook.state.status === 'connected' ? (
+            <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
+              <OwnerActions
+                wallet={walletHook.state}
+                role={role}
+                owner={data.owner}
+                agent={data.agent}
+                policy={data.policy}
+                allowlist={data.allowlist}
+                requests={data.requests}
+                simulator={getCallSimulator()}
+              />
+              <AgentActions
+                wallet={walletHook.state}
+                role={role}
+                policy={data.policy}
+                spentToday={data.spentToday}
+                allowlist={data.allowlist}
+                simulator={getCallSimulator()}
+              />
+            </div>
+          ) : (
+            <p className="mt-6 rounded-xl border border-guard-border bg-guard-panel px-4 py-3 text-sm text-slate-400">
+              Connect a Freighter wallet on Testnet to unlock owner and agent actions. Actions
+              in this build are simulation only — proposed calls are previewed against the
+              deployed contract and nothing is signed or submitted.
+            </p>
+          )}
+
           <footer className="mt-8 text-xs text-slate-500">
             AgentPay Guard is a payment authorization and policy enforcement registry — it does
             not custody funds. Approved payments are signed separately by the owner and recorded
-            on-chain. Wallet connection and actions arrive in F3–F4.
+            on-chain. F4 actions are simulation-only: every proposed call is previewed via
+            Soroban RPC simulation, role gating in the UI is a UX aid, and the contract&apos;s
+            own authorization checks remain authoritative.
           </footer>
         </>
       )}
