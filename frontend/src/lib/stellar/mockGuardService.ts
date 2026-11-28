@@ -46,7 +46,9 @@ export class MockGuardService implements GuardService {
   private allowlist = new Set<string>([MOCK_RECIPIENT]);
   private requests = new Map<number, PaymentRequest>();
   private spentOnDay = new Map<number, bigint>();
-  private nextId = 0;
+  /** Mirrors the contract: NextId starts at 1 (request IDs start at 1)
+   *  and request_count returns NextId - 1, the number of existing requests. */
+  private nextId = 1;
 
   /** Test/dev hook: override the mock clock (seconds). */
   nowSecs = () => Math.floor(Date.now() / 1000);
@@ -67,10 +69,12 @@ export class MockGuardService implements GuardService {
     return { ...req };
   }
   async requestCount() {
-    return this.nextId;
+    return this.nextId - 1;
   }
   async listRequests() {
-    return [...this.requests.values()].map((r) => ({ ...r }));
+    return [...this.requests.values()]
+      .sort((a, b) => a.id - b.id)
+      .map((r) => ({ ...r }));
   }
   async spentToday() {
     return this.spentOnDay.get(dayOf(this.nowSecs())) ?? 0n;

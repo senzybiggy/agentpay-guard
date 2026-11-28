@@ -57,6 +57,17 @@ describe('MockGuardService decision matrix', () => {
     expect((await svc.getRequest(id)).attestedNotExecuted).toBe(true);
   });
 
+  it('mirrors contract ID/count semantics: IDs start at 1, count = existing requests', async () => {
+    const svc = new MockGuardService();
+    expect(await svc.requestCount()).toBe(0);
+    const first = await svc.submitRequest(MOCK_AGENT, MOCK_RECIPIENT, 10_000_000n, 'one');
+    const second = await svc.submitRequest(MOCK_AGENT, MOCK_RECIPIENT, 10_000_000n, 'two');
+    expect(first).toBe(1);
+    expect(second).toBe(2);
+    expect(await svc.requestCount()).toBe(2);
+    expect((await svc.listRequests()).map((r) => r.id)).toEqual([1, 2]);
+  });
+
   it('mark_executed only from Approved/AutoApproved, with a valid tx hash', async () => {
     const svc = new MockGuardService();
     const id = await svc.submitRequest(MOCK_AGENT, MOCK_RECIPIENT, 50_000_000n, 'API credits');

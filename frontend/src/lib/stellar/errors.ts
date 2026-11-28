@@ -37,6 +37,17 @@ export function contractErrorMessage(code: number | null | undefined): string {
   return 'An unknown contract error occurred.';
 }
 
+/** Thrown by service implementations while writes are disabled (read-only builds). */
+export class WritesDisabledError extends Error {
+  constructor() {
+    super(
+      'Writes are disabled: this build is read-only (simulation-only phase). ' +
+        'No transaction was created or submitted.',
+    );
+    this.name = 'WritesDisabledError';
+  }
+}
+
 export function contractErrorName(code: number | null | undefined): string {
   if (code != null && code in CONTRACT_ERRORS) {
     return CONTRACT_ERRORS[code as ContractErrorCode].name;

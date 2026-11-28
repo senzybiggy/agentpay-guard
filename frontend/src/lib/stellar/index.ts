@@ -1,9 +1,11 @@
 import { config } from './config';
 import type { GuardService } from './guardService';
 import { MockGuardService } from './mockGuardService';
+import { RpcGuardService } from './rpcGuardService';
 
 export * from './config';
 export * from './convert';
+export * from './decode';
 export * from './errors';
 export * from './guardService';
 export * from './policy';
@@ -14,17 +16,17 @@ let instance: GuardService | null = null;
 /**
  * The app's single entry point to the Guard service layer.
  *
- * F1: returns the MOCK service so the foundation can be built and tested
- * offline. F2 adds RpcGuardService (live Testnet reads) and selects it
- * whenever config.useMock is false.
+ * Live RpcGuardService (Testnet reads via RPC simulation) is the default.
+ * The in-memory MockGuardService is used only when VITE_USE_MOCK=true,
+ * and the UI badges that mode as MOCK.
  */
 export function getGuardService(): GuardService {
   if (!instance) {
-    instance = new MockGuardService();
+    instance = config.useMock ? new MockGuardService() : new RpcGuardService();
   }
   return instance;
 }
 
 export function isMockMode(): boolean {
-  return config.useMock || getGuardService().isMock;
+  return getGuardService().isMock;
 }

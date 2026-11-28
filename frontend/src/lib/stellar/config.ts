@@ -36,6 +36,7 @@ export const config: StellarConfig = {
 /** Verified deployment facts for the contract in `config.contractId`. */
 export const DEPLOYMENT = {
   network: 'Testnet',
+  deployLedger: 5968902,
   deployTxHash: '60e09d14632acc2fe5f1edf155db047421730c3ca9d308faee3aa393caa004f4',
   wasmHash: 'd7dce004bd6d264a7320bde8a2e025d51c9b396f0defd8ae0568aca7ed80683a',
   owner: 'GAXRQYSYWFGHEUMPM22MUQUJEHKJGWNWC5NQF522DE6E3NVA4MGSUYQT',

@@ -22,8 +22,12 @@ export interface GuardService {
   getAgent(): Promise<string>;
   getPolicy(): Promise<Policy>;
   getRequest(requestId: number): Promise<PaymentRequest>;
+  /**
+   * Number of existing requests (the contract returns NextId - 1).
+   * Request IDs start at 1, so existing ids are 1..requestCount().
+   */
   requestCount(): Promise<number>;
-  /** All requests, newest last (ids are sequential from 0). */
+  /** All existing requests, in id order (ids are sequential from 1). */
   listRequests(): Promise<PaymentRequest[]>;
   spentToday(): Promise<bigint>;
   isAllowed(recipient: string): Promise<boolean>;
