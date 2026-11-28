@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
+import { WalletBar } from './components/WalletBar';
+import { useWallet } from './hooks/useWallet';
 import {
   config,
+  detectRole,
   formatXlm,
   getGuardService,
   isMockMode,
   REJECT_REASON_TEXT,
+  ROLE_DESCRIPTIONS,
   shortAddress,
   type PaymentRequest,
   type Policy,
@@ -50,6 +54,11 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
   const mock = isMockMode();
+  const walletHook = useWallet();
+  const role =
+    walletHook.state.status === 'connected' && data
+      ? detectRole(walletHook.state.address, data.owner, data.agent)
+      : null;
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -113,6 +122,21 @@ export default function App() {
           </button>
         </div>
       </header>
+
+      <div className="mt-6">
+        <WalletBar
+          wallet={walletHook.state}
+          probing={walletHook.probing}
+          role={role}
+          onConnect={() => void walletHook.connect()}
+          onDisconnect={walletHook.disconnect}
+        />
+      </div>
+      {walletHook.state.status === 'connected' && role && (
+        <p className="mt-3 rounded-xl border border-guard-border bg-guard-panel px-4 py-3 text-sm text-slate-300">
+          {ROLE_DESCRIPTIONS[role]}
+        </p>
+      )}
 
       {updatedAt && (
         <p className="mt-3 text-xs text-slate-500">

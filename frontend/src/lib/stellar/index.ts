@@ -9,7 +9,9 @@ export * from './decode';
 export * from './errors';
 export * from './guardService';
 export * from './policy';
+export * from './role';
 export * from './types';
+export * from './wallet';
 
 let instance: GuardService | null = null;
 
